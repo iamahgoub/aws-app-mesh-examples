@@ -196,7 +196,7 @@ func (h *tcpEchoHandler) ServeHTTP(writer http.ResponseWriter, request *http.Req
 type pingHandler struct{}
 
 func (h *pingHandler) ServeHTTP(writer http.ResponseWriter, request *http.Request) {
-	log.Println("ping requested, reponding with HTTP 200")
+	//log.Println("ping requested, reponding with HTTP 200")
 	writer.WriteHeader(http.StatusOK)
 }
 
