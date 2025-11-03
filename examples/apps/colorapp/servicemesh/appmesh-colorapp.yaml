@@ -122,12 +122,19 @@ Resources:
       RouteName: colorteller-route
       Spec:
         HttpRoute:
+          RetryPolicy:
+            HttpRetryEvents:
+              - "server-error"
+            MaxRetries: 3
+            PerRetryTimeout:
+              Unit: 'ms'
+              Value: 1000
           Action:
             WeightedTargets:
               - VirtualNode: colorteller-white-vn
-                Weight: 1
+                Weight: 0
               - VirtualNode: colorteller-blue-vn
-                Weight: 1
+                Weight: 0
               - VirtualNode: colorteller-red-vn
                 Weight: 1
           Match:
