@@ -42,13 +42,15 @@ func getStage() string {
 
 type colorHandler struct{}
 func (h *colorHandler) ServeHTTP(writer http.ResponseWriter, request *http.Request) {
-	log.Println("color requested, responding with", getColor())
-	fmt.Fprint(writer, getColor())
+	//log.Println("color requested, responding with", getColor())
+	//fmt.Fprint(writer, getColor())
+	log.Println("responding with 500")
+	writer.WriteHeader(http.StatusInternalServerError)
 }
 
 type pingHandler struct{}
 func (h *pingHandler) ServeHTTP(writer http.ResponseWriter, request *http.Request) {
-	log.Println("ping requested, reponding with HTTP 200")
+	//log.Println("ping requested, reponding with HTTP 200")
 	writer.WriteHeader(http.StatusOK)
 }
 
