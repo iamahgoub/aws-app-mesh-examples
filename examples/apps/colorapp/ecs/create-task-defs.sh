@@ -32,7 +32,7 @@ execution_role_arn=($(echo $stack_output \
 ecs_service_log_group=($(echo $stack_output \
     | jq -r 'select(.OutputKey == "ECSServiceLogGroup") | .OutputValue'))
 
-envoy_log_level="debug"
+envoy_log_level="info"
 
 generate_xray_container_json() {
     app_name=$1
